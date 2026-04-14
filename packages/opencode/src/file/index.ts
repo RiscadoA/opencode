@@ -384,7 +384,7 @@ export namespace File {
 
           next.dirs = Array.from(dirs).toSorted()
         } else {
-          const files = yield* rg.files({ cwd: Instance.directory }).pipe(
+          const files = yield* rg.files({ cwd: Instance.directory, follow: true }).pipe(
             Stream.runCollect,
             Effect.map((chunk) => [...chunk]),
           )
